@@ -8,7 +8,7 @@
 ```
 conf t
  username admin secret <SENHA_DO_USUARIO>
- enable secret cisco
+ enable secret <SENHA_SECRET>
  line vty 0 4
   login local
   transport input ssh telnet
@@ -28,4 +28,3 @@ python2 pythonR1script1.py
 3. Informe o usuário e a senha quando solicitado.
 
 > Use somente em laboratório: o Telnet envia a senha em texto claro.
-> O script envia `cisco` como senha de enable.
