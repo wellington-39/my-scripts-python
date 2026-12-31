@@ -14,3 +14,18 @@ conf t
   transport input telnet
 end
 ```
+
+
+### Como usar
+
+1. Altere a variável `HOST` para o IP do seu roteador.
+2. Execute:
+
+```
+python2 pythonR1script1.py
+```
+
+3. Informe o usuário e a senha quando solicitado.
+
+> Use somente em laboratório: o Telnet envia a senha em texto claro.
+> O script envia `cisco` como senha de enable.
