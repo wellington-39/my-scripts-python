@@ -15,7 +15,9 @@ if password:
     tn.write(password + "\n")
 
 tn.write("enable\n")
-tn.write("cisco\n")
+tn.read_until("Password: ")
+tn.write(password + "\n")
+
 tn.write("conf t\n")
 tn.write("int loop 0\n")
 tn.write("ip address 1.1.1.1 255.255.255.255\n")
