@@ -11,7 +11,7 @@ conf t
  enable secret cisco
  line vty 0 4
   login local
-  transport input telnet
+  transport input ssh telnet
 end
 ```
 
