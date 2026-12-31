@@ -1,1 +1,16 @@
 
+### Pré-requisitos
+
+- Python 2.7 no computador que executa o script.
+- IP do roteador acessível pela rede.
+- Usuário, Telnet e enable secret configurados no roteador:
+
+```
+conf t
+ username admin secret <SENHA_DO_USUARIO>
+ enable secret cisco
+ line vty 0 4
+  login local
+  transport input telnet
+end
+```
