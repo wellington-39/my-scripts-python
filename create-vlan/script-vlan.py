@@ -1,30 +1,31 @@
-import getpass
-import sys
-import telnetlib
+import netmiko
+from netmiko import ConnectHandler
+from getpass import getpass
 
-HOST = "192.168.122.72"
-user = raw_input("Enter your telnet username: ")
-password = getpass.getpass()
+username = input("Username: ")
+password = getpass("Password: ")
 
-tn = telnetlib.Telnet(HOST)
 
-tn.read_until("Username: ")
-tn.write(user + "\n")
-if password:
-    tn.read_until("Password: ")
-    tn.write(password + "\n")
+iosv_12 = {
+        'device_type': 'cisco_ios',
+        'ip': '10.10.100.4',
+        'username': username,
+        'password': password,
+}
 
-tn.write("enable\n")
-tn.read_until("Password: ")
-tn.write(password + "\n")
+net_connect = ConnectHandler(**iosv_12)
 
-tn.write("conf t\n")
+output = net_connect.send_command('show ip int brief')
+print(output)
 
-for n in range (2,101):
-    tn.write("vlan " + str(n) + "\n")
-    tn.write("name Python_VLAN_" + str(n) + "\n")
+config_commands = ['int loop 0', 'ip address 1.1.1.1 255.255.255.0']
+output = net_connect.send_config_set(config_commands)
+print(output)
 
-tn.write("end\n")
-tn.write("exit\n")
-
-print tn.read_all()
+for n in range (2,20):
+    print(f"Configurando VLAN {n}")
+    config_commands = [f'vlan {n}', f'name Python_VLAN_{n}']
+    output = net_connect.send_config_set(config_commands)
+    print(output)
+	
+net_connect.disconnect()
