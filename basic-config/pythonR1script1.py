@@ -1,31 +1,31 @@
-import getpass
-import sys
-import telnetlib
+import netmiko
+from netmiko import ConnectHandler
+from getpass import getpass
 
-HOST = "192.168.122.71"
-user = raw_input("Enter your telnet username: ")
-password = getpass.getpass()
+username = input("Username: ")
+password = getpass("Password: ")
 
-tn = telnetlib.Telnet(HOST)
+ios_sw2 = {
+        'device_type': 'cisco_ios',
+        'ip': '10.10.100.2',
+        'username': username,
+        'password': password,
+}
 
-tn.read_until("Username: ")
-tn.write(user + "\n")
-if password:
-    tn.read_until("Password: ")
-    tn.write(password + "\n")
+ios_sw_access = {
+        'device_type': 'cisco_ios',
+        'ip': '10.10.100.4',
+        'username': username,
+        'password': password,
+}
 
-tn.write("enable\n")
-tn.read_until("Password: ")
-tn.write(password + "\n")
+with open ('basic_config.txt') as f:
+        lines = f.read().splitlines()
+print(lines)
 
-tn.write("conf t\n")
-tn.write("int loop 0\n")
-tn.write("ip address 1.1.1.1 255.255.255.255\n")
-tn.write("int loop 1\n")
-tn.write("ip address 2.2.2.2 255.255.255.255\n")
-tn.write("router ospf 1\n")
-tn.write("network 0.0.0.0 255.255.255.255 area 0\n")
-tn.write("end\n")
-tn.write("exit\n")
+all_devices = [ios_sw2, ios_sw_access]
 
-print tn.read_all()
+for devices in all_devices:
+        net_connect = ConnectHandler(**devices)
+        output = net_connect.send_config_set(lines)
+        print(output)
